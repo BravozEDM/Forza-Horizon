@@ -13,76 +13,72 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Distribución principal: Mapa + Descripción a la izquierda, 3 KPIs apilados a la derecha */
+/* Fila superior: Tarjeta conjunta (Mapa + Descripción) a la izquierda, 3 KPIs a la derecha */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(360px, 1.35fr) minmax(300px, 0.85fr);
+  grid-template-columns: minmax(420px, 1.45fr) minmax(320px, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 18px;
 }
 
-.goliath-left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.goliath-right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-/* Recuadro del mapa ampliado */
+/* Tarjeta única que integra el mapa completo arriba y la descripción debajo */
 .circuit-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
   background: rgba(17, 21, 32, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  padding: 14px;
+  padding: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  min-width: 0;
 }
 
 .circuit-map-card img {
   display: block;
   width: 100%;
-  max-width: 100%;
-  height: 290px;
-  max-height: 320px;
-  object-fit: cover;
+  max-height: 360px;
+  object-fit: contain;
+  background-color: #080a0f;
   border-radius: 10px;
-  border: 1px solid rgba(225, 29, 72, 0.4);
+  border: 1px solid rgba(225, 29, 72, 0.35);
 }
 
-/* Descripción justo debajo del mapa */
 .circuit-map-info {
-  background: rgba(17, 21, 32, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px 14px;
+  padding-top: 2px;
 }
 
 .circuit-map-info h3 {
   margin: 0 0 6px 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #f8fafc;
 }
 
 .circuit-map-info p {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   color: #94a3b8;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
-/* Rejilla de KPIs en columna vertical: Mejor -> Peor -> Coches en lista */
+/* Columna derecha con las 3 tarjetas apiladas ocupando bien el alto */
 .goliath-kpis-grid {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 12px;
+  min-width: 0;
+  height: 100%;
+}
+
+.goliath-kpis-grid > * {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* Barra de búsqueda y filtros */
@@ -156,12 +152,17 @@ body.obs-mode #leaderboard-container {
   background: #e11d48;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .goliath-top-grid {
     grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .circuit-map-card img {
-    height: 230px;
+    max-height: 280px;
+  }
+
+  .goliath-kpis-grid {
+    height: auto;
   }
 }
