@@ -13,14 +13,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior en 3 columnas ocupando todo el ancho disponible de su contenedor */
+/* Fila superior en 3 columnas alineada con max-w-7xl */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 1.25fr) minmax(220px, 0.85fr) minmax(280px, 1.15fr);
+  grid-template-columns: minmax(260px, 1.2fr) minmax(240px, 0.9fr) minmax(280px, 1.1fr);
   gap: 20px;
   align-items: stretch;
   width: 100%;
-  margin-bottom: 18px;
 }
 
 /* Tarjeta única que integra el mapa completo arriba y la descripción debajo */
@@ -29,9 +28,9 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  background: rgba(17, 21, 32, 0.9);
+  background: rgba(16, 20, 29, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
@@ -42,8 +41,8 @@ body {
   height: auto;
   max-height: 310px;
   object-fit: contain;
-  background-color: #080a0f;
-  border-radius: 10px;
+  background-color: #07090d;
+  border-radius: 12px;
   border: 1px solid rgba(225, 29, 72, 0.35);
 }
 
@@ -75,15 +74,15 @@ body {
 
 /* Columna derecha con la Guía Rápida del Reto */
 .goliath-public-info {
-  background: rgba(17, 21, 32, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  padding: 16px 18px;
+  background: rgba(16, 20, 29, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .goliath-public-header {
@@ -122,11 +121,6 @@ body {
   font-size: 0.78rem;
   color: #94a3b8;
   line-height: 1.45;
-}
-
-/* Barra de búsqueda y filtros */
-.goliath-filter-bar {
-  margin-bottom: 14px;
 }
 
 /* Scroll interno en la tabla para listas largas */
