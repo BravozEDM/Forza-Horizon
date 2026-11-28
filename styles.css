@@ -13,10 +13,10 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior: Tarjeta conjunta (Mapa + Descripción) a la izquierda, 3 KPIs a la derecha */
+/* Fila superior: Tarjeta conjunta (Mapa + Descripción) a la izquierda, 3 KPIs + Resumen a la derecha */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(340px, 1.45fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(340px, 1.35fr) minmax(300px, 1fr);
   gap: 20px;
   align-items: stretch;
   width: 100%;
@@ -62,8 +62,8 @@ body {
   line-height: 1.5;
 }
 
-/* Columna derecha con las 3 tarjetas apiladas */
-.goliath-kpis-grid {
+/* Columna derecha con las 3 tarjetas apiladas + ficha dinámica del reto */
+.goliath-right-column {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -71,8 +71,54 @@ body {
   min-width: 0;
 }
 
-.goliath-kpis-grid > * {
-  flex: 1 1 auto;
+.goliath-kpis-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goliath-challenge-box {
+  background: rgba(17, 21, 32, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goliath-challenge-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f43f5e;
+}
+
+.goliath-challenge-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.goliath-challenge-stat {
+  background: rgba(11, 13, 19, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.goliath-challenge-stat span {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.goliath-challenge-stat strong {
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
 }
 
 /* Barra de búsqueda y filtros */
