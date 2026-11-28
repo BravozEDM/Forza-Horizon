@@ -13,13 +13,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior en 3 columnas: Mapa+Desc a la izquierda, 3 KPIs al centro, Guía Rápida a la derecha */
+/* Fila superior en 3 columnas ocupando todo el ancho disponible */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 1.15fr) minmax(250px, 0.95fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.05fr);
   gap: 18px;
   align-items: stretch;
   width: 100%;
+  box-sizing: border-box;
   margin-bottom: 18px;
 }
 
@@ -35,13 +36,14 @@ body {
   padding: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .circuit-map-card img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 310px;
+  max-height: 320px;
   object-fit: contain;
   background-color: #080a0f;
   border-radius: 10px;
@@ -62,20 +64,22 @@ body {
   line-height: 1.48;
 }
 
-/* Columna central con los 3 KPIs apilados de arriba a abajo */
+/* Columna central con los 3 KPIs apilados */
 .goliath-kpis-grid {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .goliath-kpis-grid > * {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
-/* Columna derecha con la Guía Rápida del Reto al lado de los tiempos */
+/* Columna derecha con la Guía Rápida del Reto */
 .goliath-public-info {
   background: rgba(17, 21, 32, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -86,6 +90,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
+  box-sizing: border-box;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
@@ -199,7 +204,7 @@ body.obs-mode #leaderboard-container {
 
 @media (max-width: 1050px) {
   .goliath-top-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .goliath-public-info {
@@ -209,7 +214,7 @@ body.obs-mode #leaderboard-container {
 
 @media (max-width: 720px) {
   .goliath-top-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .goliath-public-info {
