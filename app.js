@@ -473,12 +473,14 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
     publicInfoBox.id = 'goliath-public-info';
     publicInfoBox.className = 'goliath-public-info';
     publicInfoBox.innerHTML = `
-      <div class="goliath-public-title">Guía Rápida del Reto</div>
-      <ul class="goliath-public-list">
-        <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
-        <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
-        <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
-      </ul>
+      <div class="goliath-public-header">
+        <div class="goliath-public-title">Guía Rápida del Reto</div>
+        <ul class="goliath-public-list">
+          <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
+          <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
+          <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
+        </ul>
+      </div>
       <p class="goliath-public-note">
         Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
       </p>
@@ -497,13 +499,6 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
       hostParent.insertBefore(topGrid, anchorCard);
     }
 
-    let rightCol = document.getElementById('goliath-right-column');
-    if (!rightCol) {
-      rightCol = document.createElement('div');
-      rightCol.id = 'goliath-right-column';
-      rightCol.className = 'goliath-right-column';
-    }
-
     let kpisGrid = document.getElementById('goliath-kpis-grid');
     if (!kpisGrid) {
       kpisGrid = document.createElement('div');
@@ -515,11 +510,9 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
     if (worstCard) kpisGrid.appendChild(worstCard);
     if (totalCard) kpisGrid.appendChild(totalCard);
 
-    rightCol.appendChild(kpisGrid);
-    rightCol.appendChild(publicInfoBox);
-
     topGrid.appendChild(mapCard);
-    topGrid.appendChild(rightCol);
+    topGrid.appendChild(kpisGrid);
+    topGrid.appendChild(publicInfoBox);
 
     if (filterBar) {
       filterBar.classList.add('goliath-filter-bar');
