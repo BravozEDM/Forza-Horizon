@@ -1,6 +1,5 @@
 const ADMIN_SECRET_KEY = 'gmr2026';
 const STORAGE_KEY = 'blanco_gmr_goliath_fh6_v7';
-const GOLIATH_MAP_SRC = './assets/goliath-map.jpg';
 
 let entries = loadInitialData();
 let currentStatusFilter = 'all';
@@ -409,125 +408,8 @@ function initTableScrollWrapper() {
   wrapper.appendChild(table);
 }
 
-function getCardElement(metricEl) {
-  if (!metricEl) return null;
-  let curr = metricEl.parentElement;
-  while (curr && curr !== document.body && curr.parentElement) {
-    const parent = curr.parentElement;
-    const isGridOrFlex = /grid|flex/.test(parent.className || '');
-    if (isGridOrFlex && parent.children.length >= 2 && parent.children.length <= 4) {
-      return curr;
-    }
-    curr = parent;
-  }
-  return metricEl.parentElement;
-}
-
-function findFilterBarContainer() {
-  const searchInput = document.getElementById('search-input');
-  if (!searchInput) return null;
-  let curr = searchInput.parentElement;
-  while (curr && curr !== document.body && curr.parentElement) {
-    const txt = (curr.textContent || '').toLowerCase();
-    if (txt.includes('todos') && txt.includes('completados') && txt.includes('pendientes') && !curr.querySelector('table')) {
-      return curr;
-    }
-    curr = curr.parentElement;
-  }
-  return searchInput.parentElement;
-}
-
-function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
-  const bestEl = document.getElementById('kpi-best-time');
-  const worstEl = document.getElementById('kpi-worst-time');
-  const totalEl = document.getElementById('kpi-total-cars');
-
-  const bestCard = getCardElement(bestEl);
-  const worstCard = getCardElement(worstEl);
-  const totalCard = getCardElement(totalEl);
-
-  const filterBar = findFilterBarContainer();
-  const tbody = document.getElementById('leaderboard-body');
-  const table = tbody ? tbody.closest('table') : null;
-  const tableArea = table ? (table.closest('.table-scroll-wrapper') || table) : null;
-
-  let mapCard = document.getElementById('goliath-map-card');
-  if (!mapCard) {
-    mapCard = document.createElement('section');
-    mapCard.id = 'goliath-map-card';
-    mapCard.className = 'circuit-map-card';
-    mapCard.innerHTML = `
-      <img src="${escapeHtml(imageSrc)}" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
-      <div class="circuit-map-info">
-        <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
-        <p>
-          Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
-        </p>
-      </div>
-    `;
-  }
-
-  let publicInfoBox = document.getElementById('goliath-public-info');
-  if (!publicInfoBox) {
-    publicInfoBox = document.createElement('div');
-    publicInfoBox.id = 'goliath-public-info';
-    publicInfoBox.className = 'goliath-public-info';
-    publicInfoBox.innerHTML = `
-      <div class="goliath-public-header">
-        <div class="goliath-public-title">Guía Rápida del Reto</div>
-        <ul class="goliath-public-list">
-          <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
-          <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
-          <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
-        </ul>
-      </div>
-      <p class="goliath-public-note">
-        Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
-      </p>
-    `;
-  }
-
-  const anchorCard = bestCard || worstCard || totalCard;
-  if (anchorCard && anchorCard.parentElement) {
-    const hostParent = anchorCard.parentElement;
-
-    let topGrid = document.getElementById('goliath-top-grid');
-    if (!topGrid) {
-      topGrid = document.createElement('div');
-      topGrid.id = 'goliath-top-grid';
-      topGrid.className = 'goliath-top-grid hide-in-obs';
-      hostParent.insertBefore(topGrid, anchorCard);
-    }
-
-    let kpisGrid = document.getElementById('goliath-kpis-grid');
-    if (!kpisGrid) {
-      kpisGrid = document.createElement('div');
-      kpisGrid.id = 'goliath-kpis-grid';
-      kpisGrid.className = 'goliath-kpis-grid';
-    }
-
-    if (bestCard) kpisGrid.appendChild(bestCard);
-    if (worstCard) kpisGrid.appendChild(worstCard);
-    if (totalCard) kpisGrid.appendChild(totalCard);
-
-    topGrid.appendChild(mapCard);
-    topGrid.appendChild(kpisGrid);
-    topGrid.appendChild(publicInfoBox);
-
-    if (filterBar) {
-      filterBar.classList.add('goliath-filter-bar');
-      if (tableArea && tableArea.parentElement) {
-        tableArea.parentElement.insertBefore(filterBar, tableArea);
-      } else if (topGrid.nextSibling) {
-        topGrid.parentNode.insertBefore(filterBar, topGrid.nextSibling);
-      }
-    }
-  }
-}
-
 window.addEventListener('DOMContentLoaded', () => {
   initTableScrollWrapper();
-  organizeGoliathLayout();
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('admin') === ADMIN_SECRET_KEY) {
