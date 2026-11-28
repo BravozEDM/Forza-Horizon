@@ -13,15 +13,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior: Tarjeta conjunta (Mapa + Descripción) amplia a la izquierda, 3 KPIs a la derecha */
+/* Fila superior: Tarjeta conjunta (Mapa + Descripción) a la izquierda, 3 KPIs a la derecha */
 .goliath-top-grid {
-  display: grid !important;
-  grid-template-columns: minmax(480px, 1.75fr) minmax(300px, 1fr) !important;
-  gap: 20px !important;
-  align-items: stretch !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-bottom: 18px !important;
+  display: grid;
+  grid-template-columns: minmax(340px, 1.45fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  margin-bottom: 18px;
 }
 
 /* Tarjeta única que integra el mapa completo arriba y la descripción debajo */
@@ -36,14 +35,13 @@ body {
   padding: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   min-width: 0;
-  width: 100%;
 }
 
 .circuit-map-card img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 410px;
+  max-height: 360px;
   object-fit: contain;
   background-color: #080a0f;
   border-radius: 10px;
@@ -66,18 +64,15 @@ body {
 
 /* Columna derecha con las 3 tarjetas apiladas */
 .goliath-kpis-grid {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
-  width: 100%;
-  height: 100%;
 }
 
 .goliath-kpis-grid > * {
   flex: 1 1 auto;
-  width: 100%;
 }
 
 /* Barra de búsqueda y filtros */
@@ -108,7 +103,7 @@ body.obs-mode .table-scroll-wrapper {
 }
 
 body.obs-mode .goliath-top-grid {
-  display: none !important;
+  display: none;
 }
 
 body.obs-mode {
@@ -150,16 +145,12 @@ body.obs-mode #leaderboard-container {
   background: #e11d48;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .goliath-top-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
   }
 
   .circuit-map-card img {
-    max-height: 280px;
-  }
-
-  .goliath-kpis-grid {
-    height: auto;
+    max-height: 270px;
   }
 }
