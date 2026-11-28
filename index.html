@@ -76,7 +76,33 @@
 
     <main id="view-fh6">
       <section class="goliath-top-grid mb-6">
-        <!-- 1. Columna izquierda: 3 KPIs apilados -->
+        <!-- 1. Columna izquierda: Guía Rápida del Reto -->
+        <aside id="goliath-public-info" class="goliath-public-info">
+          <div class="goliath-public-header">
+            <div class="goliath-public-title">Guía Rápida del Reto</div>
+            <ul class="goliath-public-list">
+              <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
+              <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
+              <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
+            </ul>
+          </div>
+          <p class="goliath-public-note">
+            Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
+          </p>
+        </aside>
+
+        <!-- 2. Columna central: Mapa completo arriba + Descripción debajo -->
+        <section id="goliath-map-card" class="circuit-map-card">
+          <img src="./assets/goliath-map.jpg" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
+          <div class="circuit-map-info">
+            <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
+            <p>
+              Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Columna derecha: 3 KPIs apilados -->
         <div class="goliath-kpis-grid">
           <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden group hover:border-forza-gold/40 transition">
             <div class="absolute top-0 right-0 w-24 h-24 bg-forza-gold/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
@@ -108,32 +134,6 @@
             <div id="kpi-total-cars-sub" class="mt-1 text-xs text-slate-400 truncate">Registrados de momento</div>
           </div>
         </div>
-
-        <!-- 2. Columna central: Mapa completo arriba + Descripción debajo -->
-        <section id="goliath-map-card" class="circuit-map-card">
-          <img src="./assets/goliath-map.jpg" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
-          <div class="circuit-map-info">
-            <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
-            <p>
-              Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
-            </p>
-          </div>
-        </section>
-
-        <!-- 3. Columna derecha: Guía Rápida del Reto -->
-        <aside id="goliath-public-info" class="goliath-public-info">
-          <div class="goliath-public-header">
-            <div class="goliath-public-title">Guía Rápida del Reto</div>
-            <ul class="goliath-public-list">
-              <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
-              <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
-              <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
-            </ul>
-          </div>
-          <p class="goliath-public-note">
-            Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
-          </p>
-        </aside>
       </section>
 
       <section class="bg-carbon-850/80 border border-white/10 rounded-2xl p-3 sm:p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
