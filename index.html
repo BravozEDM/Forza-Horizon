@@ -123,3 +123,180 @@
         <!-- 3. Columna derecha: Guía Rápida del Reto -->
         <aside id="goliath-public-info" class="goliath-public-info">
           <div class="goliath-public-header">
+            <div class="goliath-public-title">Guía Rápida del Reto</div>
+            <ul class="goliath-public-list">
+              <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
+              <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
+              <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
+            </ul>
+          </div>
+          <p class="goliath-public-note">
+            Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
+          </p>
+        </aside>
+      </section>
+
+      <section class="bg-carbon-850/80 border border-white/10 rounded-2xl p-3 sm:p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar coche o piloto (ej. Trueno, Jaison, Aston...)"
+            oninput="renderTable()"
+            class="w-full bg-carbon-950 border border-white/10 focus:border-forza-cyan rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition"
+          />
+        </div>
+
+        <div class="inline-flex bg-carbon-950 p-1 rounded-xl border border-white/10 self-start sm:self-auto">
+          <button onclick="setStatusFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white/10 text-white">
+            Todos
+          </button>
+          <button onclick="setStatusFilter('completed')" id="filter-completed" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white">
+            Completados
+          </button>
+          <button onclick="setStatusFilter('pending')" id="filter-pending" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white">
+            Pendientes
+          </button>
+        </div>
+      </section>
+
+      <section id="leaderboard-container" class="bg-carbon-850/90 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-carbon-950/80 border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4 w-16 text-center">Pos</th>
+                <th class="py-3.5 px-4">Piloto / Chat</th>
+                <th class="py-3.5 px-4">Vehículo</th>
+                <th class="py-3.5 px-4 text-right">Tiempo (85.4 km)</th>
+                <th class="py-3.5 px-4 text-right">Dif. Líder</th>
+                <th class="py-3.5 px-4 text-center">Resultado Stream</th>
+                <th class="py-3.5 px-4 text-center">Vídeo</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body" class="divide-y divide-white/5 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="hidden py-12 px-4 text-center">
+          <p class="text-slate-400 text-sm font-medium">No se encontraron vehículos o pilotos con ese filtro.</p>
+          <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition cursor-pointer">
+            Limpiar filtros
+          </button>
+        </div>
+      </section>
+
+      <footer class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div>
+          Blanco GMR • Reto Goliath 85.4 km
+        </div>
+        <div>
+          Clasificación Oficial
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-carbon-900 border border-white/15 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-8">
+      <div class="px-6 py-4 bg-carbon-950 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-forza-crimson"></span>
+            <span>Editor Rápido de Tiempos</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Aplica el cambio y copia el bloque para pegarlo en <code class="text-forza-cyan">data.js</code>.</p>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Seleccionar vehículo existente o crear nuevo</label>
+          <select id="admin-select-car" onchange="loadCarIntoForm()" class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <option value="__NEW__">+ Añadir nuevo vehículo a la lista...</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Piloto / Miembro del Chat</label>
+            <input id="admin-pilot" type="text" placeholder="Ej. Santi, Jaison, Blanco..." class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Vehículo</label>
+            <input id="admin-car" type="text" placeholder="Ej. Peel P50" class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Tiempo (MM:SS.mmm)</label>
+            <input id="admin-time" type="text" placeholder="Ej. 24:15.420 (vacío = pendiente)" class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2 text-sm text-white font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Resultado en Stream</label>
+            <select id="admin-stream" onchange="toggleFinishPosInput()" class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+              <option value="pending">⏳ Pendiente</option>
+              <option value="win">✅ 1.º Victoria</option>
+              <option value="loss">❌ No ganó (Indicar puesto)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="admin-pos-wrapper" class="hidden">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Puesto en el que llegaste</label>
+          <select id="admin-finish-pos" class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+            <option value="2">2.º puesto</option>
+            <option value="3">3.º puesto</option>
+            <option value="4">4.º puesto</option>
+            <option value="5">5.º puesto</option>
+            <option value="6">6.º puesto</option>
+            <option value="7">7.º puesto</option>
+            <option value="8">8.º puesto</option>
+            <option value="9">9.º puesto</option>
+            <option value="10">10.º puesto</option>
+            <option value="11">11.º puesto</option>
+            <option value="12">12.º puesto</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Enlace de YouTube (Opcional)</label>
+          <input id="admin-video" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-carbon-950 border border-white/15 focus:border-forza-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button onclick="resetLocalChanges()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-rose-950/60 border border-white/10 hover:border-forza-crimson/40 text-xs font-semibold text-slate-400 hover:text-rose-300 transition cursor-pointer">
+            Restaurar datos originales
+          </button>
+
+          <button onclick="saveAdminEntry()" class="px-5 py-2.5 rounded-xl bg-forza-cyan hover:bg-cyan-400 text-carbon-950 text-xs font-black uppercase tracking-wider transition cursor-pointer">
+            Aplicar Ahora
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">Copiar para <code class="text-forza-cyan">data.js</code>:</span>
+            <button onclick="copyJsonToClipboard()" class="px-3 py-1.5 rounded-lg bg-forza-crimson hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+              <span>📋 Copiar código</span>
+            </button>
+          </div>
+          <textarea id="json-export-box" readonly rows="6" class="w-full bg-carbon-950 border border-white/10 rounded-xl p-3 text-xs font-mono text-emerald-400 outline-none resize-y"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="social.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
