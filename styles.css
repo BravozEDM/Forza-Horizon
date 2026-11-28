@@ -13,11 +13,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior: Mapa + Descripción a la izquierda, 3 KPIs + Guía para el público a la derecha */
+/* Fila superior en 3 columnas: Mapa+Desc a la izquierda, 3 KPIs al centro, Guía Rápida a la derecha */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(340px, 1.35fr) minmax(310px, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(250px, 0.95fr) minmax(260px, 1fr);
+  gap: 18px;
   align-items: stretch;
   width: 100%;
   margin-bottom: 18px;
@@ -41,7 +41,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: 310px;
   object-fit: contain;
   background-color: #080a0f;
   border-radius: 10px;
@@ -50,20 +50,20 @@ body {
 
 .circuit-map-info h3 {
   margin: 0 0 6px 0;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: #f8fafc;
 }
 
 .circuit-map-info p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: #94a3b8;
-  line-height: 1.5;
+  line-height: 1.48;
 }
 
-/* Columna derecha: 3 KPIs apilados + bloque útil para el público */
-.goliath-right-column {
+/* Columna central con los 3 KPIs apilados de arriba a abajo */
+.goliath-kpis-grid {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -71,24 +71,32 @@ body {
   min-width: 0;
 }
 
-.goliath-kpis-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.goliath-kpis-grid > * {
+  flex: 1 1 auto;
 }
 
+/* Columna derecha con la Guía Rápida del Reto al lado de los tiempos */
 .goliath-public-info {
   background: rgba(17, 21, 32, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.goliath-public-header {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 .goliath-public-title {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -100,10 +108,10 @@ body {
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: 0.82rem;
+  gap: 10px;
+  font-size: 0.83rem;
   color: #cbd5e1;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .goliath-public-list strong {
@@ -112,11 +120,11 @@ body {
 
 .goliath-public-note {
   margin: 0;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.78rem;
   color: #94a3b8;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Barra de búsqueda y filtros */
@@ -189,12 +197,26 @@ body.obs-mode #leaderboard-container {
   background: #e11d48;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
+  .goliath-top-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .goliath-public-info {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
   .goliath-top-grid {
     grid-template-columns: 1fr;
   }
 
+  .goliath-public-info {
+    grid-column: auto;
+  }
+
   .circuit-map-card img {
-    max-height: 270px;
+    max-height: 260px;
   }
 }
