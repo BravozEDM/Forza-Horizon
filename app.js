@@ -80,22 +80,6 @@ function getSortedEntries() {
     });
 }
 
-function updateChallengeSummary(sorted) {
-  const gapEl = document.getElementById('goliath-gap-value');
-  const winsEl = document.getElementById('goliath-wins-value');
-  if (!gapEl || !winsEl) return;
-
-  const completed = sorted.filter(item => item.ms !== null);
-  if (completed.length >= 2) {
-    gapEl.textContent = formatMsToTime(completed[1].ms - completed[0].ms, true);
-  } else {
-    gapEl.textContent = '—';
-  }
-
-  const winsCount = entries.filter(item => item.streamResult === 'win').length;
-  winsEl.textContent = `${winsCount} / ${entries.length}`;
-}
-
 function updateKPIs(sorted) {
   const completed = sorted.filter(item => item.ms !== null);
   const totalCars = sorted.length;
@@ -120,8 +104,6 @@ function updateKPIs(sorted) {
   document.getElementById('kpi-total-cars').textContent = String(totalCars);
   document.getElementById('kpi-total-cars-sub').textContent =
     `${completed.length} con tiempo • ${totalCars - completed.length} pendientes`;
-
-  updateChallengeSummary(sorted);
 }
 
 function renderTable() {
@@ -485,31 +467,21 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
     `;
   }
 
-  let challengeBox = document.getElementById('goliath-challenge-box');
-  if (!challengeBox) {
-    challengeBox = document.createElement('div');
-    challengeBox.id = 'goliath-challenge-box';
-    challengeBox.className = 'goliath-challenge-box';
-    challengeBox.innerHTML = `
-      <div class="goliath-challenge-title">Telemetría del Reto</div>
-      <div class="goliath-challenge-stats">
-        <div class="goliath-challenge-stat">
-          <span>Brecha 1.º vs 2.º</span>
-          <strong id="goliath-gap-value">—</strong>
-        </div>
-        <div class="goliath-challenge-stat">
-          <span>Victorias en stream</span>
-          <strong id="goliath-wins-value">0 / 0</strong>
-        </div>
-        <div class="goliath-challenge-stat">
-          <span>Longitud</span>
-          <strong>85.4 km</strong>
-        </div>
-        <div class="goliath-challenge-stat">
-          <span>Normativa</span>
-          <strong>1 Vuelta • Máx. 3</strong>
-        </div>
-      </div>
+  let publicInfoBox = document.getElementById('goliath-public-info');
+  if (!publicInfoBox) {
+    publicInfoBox = document.createElement('div');
+    publicInfoBox.id = 'goliath-public-info';
+    publicInfoBox.className = 'goliath-public-info';
+    publicInfoBox.innerHTML = `
+      <div class="goliath-public-title">Guía Rápida del Reto</div>
+      <ul class="goliath-public-list">
+        <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
+        <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
+        <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
+      </ul>
+      <p class="goliath-public-note">
+        Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
+      </p>
     `;
   }
 
@@ -544,7 +516,7 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
     if (totalCard) kpisGrid.appendChild(totalCard);
 
     rightCol.appendChild(kpisGrid);
-    rightCol.appendChild(challengeBox);
+    rightCol.appendChild(publicInfoBox);
 
     topGrid.appendChild(mapCard);
     topGrid.appendChild(rightCol);
