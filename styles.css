@@ -13,66 +13,16 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior en 3 columnas: KPIs a la izquierda, Mapa al centro, Guía Rápida a la derecha */
+/* Fila superior en 3 columnas: Guía Rápida a la izquierda, Mapa al centro, KPIs a la derecha */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(240px, 0.95fr) minmax(270px, 1.2fr) minmax(270px, 1.1fr);
+  grid-template-columns: minmax(270px, 1.1fr) minmax(270px, 1.2fr) minmax(240px, 0.95fr);
   gap: 20px;
   align-items: stretch;
   width: 100%;
 }
 
-/* Columna izquierda con los 3 KPIs apilados */
-.goliath-kpis-grid {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.goliath-kpis-grid > * {
-  flex: 1 1 auto;
-}
-
-/* Tarjeta central que integra el mapa completo arriba y la descripción debajo */
-.circuit-map-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  background: rgba(16, 20, 29, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-}
-
-.circuit-map-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 310px;
-  object-fit: contain;
-  background-color: #07090d;
-  border-radius: 12px;
-  border: 1px solid rgba(225, 29, 72, 0.35);
-}
-
-.circuit-map-info h3 {
-  margin: 0 0 6px 0;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #f8fafc;
-}
-
-.circuit-map-info p {
-  margin: 0;
-  font-size: 0.84rem;
-  color: #94a3b8;
-  line-height: 1.48;
-}
-
-/* Columna derecha con la Guía Rápida del Reto */
+/* Columna izquierda con la Guía Rápida del Reto */
 .goliath-public-info {
   background: rgba(16, 20, 29, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -121,6 +71,56 @@ body {
   font-size: 0.78rem;
   color: #94a3b8;
   line-height: 1.45;
+}
+
+/* Tarjeta central que integra el mapa completo arriba y la descripción debajo */
+.circuit-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(16, 20, 29, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.circuit-map-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: contain;
+  background-color: #07090d;
+  border-radius: 12px;
+  border: 1px solid rgba(225, 29, 72, 0.35);
+}
+
+.circuit-map-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.circuit-map-info p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #94a3b8;
+  line-height: 1.48;
+}
+
+/* Columna derecha con los 3 KPIs apilados */
+.goliath-kpis-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.goliath-kpis-grid > * {
+  flex: 1 1 auto;
 }
 
 /* Scroll interno en la tabla para listas largas */
@@ -193,8 +193,10 @@ body.obs-mode #leaderboard-container {
     grid-template-columns: 1fr 1fr;
   }
 
-  .goliath-public-info {
+  .goliath-kpis-grid {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -203,8 +205,10 @@ body.obs-mode #leaderboard-container {
     grid-template-columns: 1fr;
   }
 
-  .goliath-public-info {
+  .goliath-kpis-grid {
     grid-column: auto;
+    display: flex;
+    flex-direction: column;
   }
 
   .circuit-map-card img {
