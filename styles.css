@@ -13,11 +13,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior en 3 columnas con anchos mínimos cómodos para que el texto nunca se aplaste */
+/* Fila superior en 3 columnas ocupando todo el ancho disponible de su contenedor */
 .goliath-top-grid {
   display: grid;
-  grid-template-columns: minmax(250px, 1.15fr) minmax(220px, 0.9fr) minmax(260px, 1.05fr);
-  gap: 18px;
+  grid-template-columns: minmax(260px, 1.25fr) minmax(220px, 0.85fr) minmax(280px, 1.15fr);
+  gap: 20px;
   align-items: stretch;
   width: 100%;
   margin-bottom: 18px;
@@ -106,7 +106,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
   line-height: 1.5;
 }
