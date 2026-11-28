@@ -75,36 +75,65 @@
     </header>
 
     <main id="view-fh6">
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden group hover:border-forza-gold/40 transition">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-forza-gold/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
-            <span>Mejor Tiempo</span>
-            <span class="text-forza-gold text-base">🏆</span>
+      <section class="goliath-top-grid mb-6">
+        <!-- 1. Tarjeta conjunta: Mapa completo arriba + Descripción debajo -->
+        <section id="goliath-map-card" class="circuit-map-card">
+          <img src="./assets/goliath-map.jpg" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
+          <div class="circuit-map-info">
+            <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
+            <p>
+              Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
+            </p>
           </div>
-          <div id="kpi-best-time" class="text-2xl sm:text-3xl font-extrabold text-forza-gold tabular-telemetry">--:--.---</div>
-          <div id="kpi-best-car" class="mt-1 text-xs text-slate-300 font-medium truncate">Sin registros</div>
+        </section>
+
+        <!-- 2. Columna central: 3 KPIs apilados -->
+        <div class="goliath-kpis-grid">
+          <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden group hover:border-forza-gold/40 transition">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-forza-gold/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <span>Mejor Tiempo</span>
+              <span class="text-forza-gold text-base">🏆</span>
+            </div>
+            <div id="kpi-best-time" class="text-2xl sm:text-3xl font-extrabold text-forza-gold tabular-telemetry">--:--.---</div>
+            <div id="kpi-best-car" class="mt-1 text-xs text-slate-300 font-medium truncate">Sin registros</div>
+          </div>
+
+          <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden hover:border-forza-crimson/40 transition">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-forza-crimson/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <span>Peor Tiempo</span>
+              <span class="text-forza-crimson text-base">🐢</span>
+            </div>
+            <div id="kpi-worst-time" class="text-2xl sm:text-3xl font-extrabold text-white tabular-telemetry">--:--.---</div>
+            <div id="kpi-worst-car" class="mt-1 text-xs text-slate-400 truncate">Sin registros</div>
+          </div>
+
+          <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden hover:border-forza-cyan/40 transition">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-forza-cyan/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <span>Coches en Lista</span>
+              <span class="text-forza-cyan text-base">🚗</span>
+            </div>
+            <div id="kpi-total-cars" class="text-2xl sm:text-3xl font-extrabold text-white tabular-telemetry">0</div>
+            <div id="kpi-total-cars-sub" class="mt-1 text-xs text-slate-400 truncate">Registrados de momento</div>
+          </div>
         </div>
 
-        <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden hover:border-forza-crimson/40 transition">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-forza-crimson/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
-            <span>Peor Tiempo</span>
-            <span class="text-forza-crimson text-base">🐢</span>
+        <!-- 3. Columna derecha: Guía Rápida del Reto -->
+        <aside id="goliath-public-info" class="goliath-public-info">
+          <div class="goliath-public-header">
+            <div class="goliath-public-title">Guía Rápida del Reto</div>
+            <ul class="goliath-public-list">
+              <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
+              <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
+              <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
+            </ul>
           </div>
-          <div id="kpi-worst-time" class="text-2xl sm:text-3xl font-extrabold text-white tabular-telemetry">--:--.---</div>
-          <div id="kpi-worst-car" class="mt-1 text-xs text-slate-400 truncate">Sin registros</div>
-        </div>
-
-        <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden hover:border-forza-cyan/40 transition">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-forza-cyan/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
-            <span>Coches en Lista</span>
-            <span class="text-forza-cyan text-base">🚗</span>
-          </div>
-          <div id="kpi-total-cars" class="text-2xl sm:text-3xl font-extrabold text-white tabular-telemetry">0</div>
-          <div id="kpi-total-cars-sub" class="mt-1 text-xs text-slate-400 truncate">Registrados de momento</div>
-        </div>
+          <p class="goliath-public-note">
+            Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
+          </p>
+        </aside>
       </section>
 
       <section class="bg-carbon-850/80 border border-white/10 rounded-2xl p-3 sm:p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
