@@ -13,13 +13,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior: Tarjeta conjunta (Mapa + Descripción) a la izquierda, 3 KPIs a la derecha */
+/* Fila superior: Tarjeta conjunta (Mapa + Descripción) amplia a la izquierda, 3 KPIs a la derecha */
 .goliath-top-grid {
-  display: grid;
-  grid-template-columns: minmax(420px, 1.45fr) minmax(320px, 1fr);
-  gap: 20px;
-  align-items: stretch;
-  margin-bottom: 18px;
+  display: grid !important;
+  grid-template-columns: minmax(480px, 1.75fr) minmax(300px, 1fr) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-bottom: 18px !important;
 }
 
 /* Tarjeta única que integra el mapa completo arriba y la descripción debajo */
@@ -34,20 +36,18 @@ body {
   padding: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   min-width: 0;
+  width: 100%;
 }
 
 .circuit-map-card img {
   display: block;
   width: 100%;
-  max-height: 360px;
+  height: auto;
+  max-height: 410px;
   object-fit: contain;
   background-color: #080a0f;
   border-radius: 10px;
   border: 1px solid rgba(225, 29, 72, 0.35);
-}
-
-.circuit-map-info {
-  padding-top: 2px;
 }
 
 .circuit-map-info h3 {
@@ -64,21 +64,20 @@ body {
   line-height: 1.5;
 }
 
-/* Columna derecha con las 3 tarjetas apiladas ocupando bien el alto */
+/* Columna derecha con las 3 tarjetas apiladas */
 .goliath-kpis-grid {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
   min-width: 0;
+  width: 100%;
   height: 100%;
 }
 
 .goliath-kpis-grid > * {
   flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  width: 100%;
 }
 
 /* Barra de búsqueda y filtros */
@@ -104,13 +103,12 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* Altura ajustada en modo OBS */
 body.obs-mode .table-scroll-wrapper {
   max-height: 360px;
 }
 
 body.obs-mode .goliath-top-grid {
-  display: none;
+  display: none !important;
 }
 
 body.obs-mode {
@@ -154,8 +152,7 @@ body.obs-mode #leaderboard-container {
 
 @media (max-width: 960px) {
   .goliath-top-grid {
-    grid-template-columns: 1fr;
-    align-items: start;
+    grid-template-columns: 1fr !important;
   }
 
   .circuit-map-card img {
