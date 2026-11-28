@@ -458,23 +458,16 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
     mapCard.className = 'circuit-map-card';
     mapCard.innerHTML = `
       <img src="${escapeHtml(imageSrc)}" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
+      <div class="circuit-map-info">
+        <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
+        <p>
+          Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
+        </p>
+      </div>
     `;
   }
 
-  let mapInfo = document.getElementById('goliath-map-info');
-  if (!mapInfo) {
-    mapInfo = document.createElement('div');
-    mapInfo.id = 'goliath-map-info';
-    mapInfo.className = 'circuit-map-info';
-    mapInfo.innerHTML = `
-      <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
-      <p>
-        Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
-      </p>
-    `;
-  }
-
-  const anchorCard = bestCard || worstCard || totalCard;
+  const anchorCard = totalCard || bestCard || worstCard;
   if (anchorCard && anchorCard.parentElement) {
     const hostParent = anchorCard.parentElement;
 
@@ -486,20 +479,6 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
       hostParent.insertBefore(topGrid, anchorCard);
     }
 
-    let leftCol = document.getElementById('goliath-left-col');
-    if (!leftCol) {
-      leftCol = document.createElement('div');
-      leftCol.id = 'goliath-left-col';
-      leftCol.className = 'goliath-left-col';
-    }
-
-    let rightCol = document.getElementById('goliath-right-col');
-    if (!rightCol) {
-      rightCol = document.createElement('div');
-      rightCol.id = 'goliath-right-col';
-      rightCol.className = 'goliath-right-col';
-    }
-
     let kpisGrid = document.getElementById('goliath-kpis-grid');
     if (!kpisGrid) {
       kpisGrid = document.createElement('div');
@@ -507,17 +486,12 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
       kpisGrid.className = 'goliath-kpis-grid';
     }
 
-    leftCol.appendChild(mapCard);
-    leftCol.appendChild(mapInfo);
-
+    if (totalCard) kpisGrid.appendChild(totalCard);
     if (bestCard) kpisGrid.appendChild(bestCard);
     if (worstCard) kpisGrid.appendChild(worstCard);
-    if (totalCard) kpisGrid.appendChild(totalCard);
 
-    rightCol.appendChild(kpisGrid);
-
-    topGrid.appendChild(leftCol);
-    topGrid.appendChild(rightCol);
+    topGrid.appendChild(mapCard);
+    topGrid.appendChild(kpisGrid);
 
     if (filterBar) {
       filterBar.classList.add('goliath-filter-bar');
