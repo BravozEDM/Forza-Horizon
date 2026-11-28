@@ -398,6 +398,102 @@ function showToast(message, icon = '✔') {
   }, 3200);
 }
 
+function injectRuntimeStyles() {
+  const oldStyle = document.getElementById('goliath-runtime-styles');
+  if (oldStyle) oldStyle.remove();
+
+  const style = document.createElement('style');
+  style.id = 'goliath-runtime-styles';
+  style.textContent = `
+    .goliath-top-grid {
+      display: grid !important;
+      grid-template-columns: minmax(480px, 1.75fr) minmax(300px, 1fr) !important;
+      gap: 20px !important;
+      align-items: stretch !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-bottom: 18px !important;
+    }
+    .circuit-map-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 14px !important;
+      background: rgba(17, 21, 32, 0.9) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 14px !important;
+      padding: 16px !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    .circuit-map-card img {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 410px !important;
+      object-fit: contain !important;
+      background-color: #080a0f !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(225, 29, 72, 0.35) !important;
+    }
+    .circuit-map-info h3 {
+      margin: 0 0 6px 0 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #f8fafc !important;
+    }
+    .circuit-map-info p {
+      margin: 0 !important;
+      font-size: 0.85rem !important;
+      color: #94a3b8 !important;
+      line-height: 1.5 !important;
+    }
+    .goliath-kpis-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .goliath-kpis-grid > * {
+      flex: 1 1 auto !important;
+      width: 100% !important;
+    }
+    .table-scroll-wrapper {
+      max-height: 520px !important;
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+      border-radius: 12px !important;
+      position: relative !important;
+    }
+    .table-scroll-wrapper thead th {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 10 !important;
+      background-color: #111520 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+    }
+    body.obs-mode .goliath-top-grid {
+      display: none !important;
+    }
+    @media (max-width: 960px) {
+      .goliath-top-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .circuit-map-card img {
+        max-height: 280px !important;
+      }
+      .goliath-kpis-grid {
+        height: auto !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 function initTableScrollWrapper() {
   const tbody = document.getElementById('leaderboard-body');
   const table = tbody ? tbody.closest('table') : null;
@@ -437,6 +533,23 @@ function findFilterBarContainer() {
   return searchInput.parentElement;
 }
 
+function expandParentWidthIfNeeded(el) {
+  let curr = el ? el.parentElement : null;
+  let steps = 0;
+  while (curr && curr !== document.body && steps < 4) {
+    const cs = window.getComputedStyle(curr);
+    if (cs.display === 'grid' || (cs.maxWidth && cs.maxWidth !== 'none')) {
+      curr.style.maxWidth = '100%';
+      curr.style.width = '100%';
+      if (cs.display === 'grid') {
+        curr.style.gridTemplateColumns = 'minmax(0, 1fr)';
+      }
+    }
+    curr = curr.parentElement;
+    steps += 1;
+  }
+}
+
 function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
   const bestEl = document.getElementById('kpi-best-time');
   const worstEl = document.getElementById('kpi-worst-time');
@@ -467,16 +580,17 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
     `;
   }
 
-  const anchorCard = totalCard || bestCard || worstCard;
+  const anchorCard = bestCard || worstCard || totalCard;
   if (anchorCard && anchorCard.parentElement) {
-    const hostParent = anchorCard.parentElement;
+    const oldGridWrapper = anchorCard.parentElement;
+    const sectionParent = oldGridWrapper.parentElement || oldGridWrapper;
 
     let topGrid = document.getElementById('goliath-top-grid');
     if (!topGrid) {
       topGrid = document.createElement('div');
       topGrid.id = 'goliath-top-grid';
       topGrid.className = 'goliath-top-grid hide-in-obs';
-      hostParent.insertBefore(topGrid, anchorCard);
+      sectionParent.insertBefore(topGrid, oldGridWrapper);
     }
 
     let kpisGrid = document.getElementById('goliath-kpis-grid');
@@ -486,12 +600,18 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
       kpisGrid.className = 'goliath-kpis-grid';
     }
 
-    if (totalCard) kpisGrid.appendChild(totalCard);
     if (bestCard) kpisGrid.appendChild(bestCard);
     if (worstCard) kpisGrid.appendChild(worstCard);
+    if (totalCard) kpisGrid.appendChild(totalCard);
 
     topGrid.appendChild(mapCard);
     topGrid.appendChild(kpisGrid);
+
+    expandParentWidthIfNeeded(topGrid);
+
+    if (oldGridWrapper !== sectionParent && oldGridWrapper.children.length === 0) {
+      oldGridWrapper.remove();
+    }
 
     if (filterBar) {
       filterBar.classList.add('goliath-filter-bar');
@@ -505,6 +625,7 @@ function organizeGoliathLayout(imageSrc = GOLIATH_MAP_SRC) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  injectRuntimeStyles();
   initTableScrollWrapper();
   organizeGoliathLayout();
 
