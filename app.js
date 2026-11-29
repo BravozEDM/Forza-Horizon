@@ -4,6 +4,7 @@ const STORAGE_KEY = 'blanco_gmr_goliath_fh6_v7';
 let entries = loadInitialData();
 let currentStatusFilter = 'all';
 
+/* --- Carga y formateo de datos --- */
 function loadInitialData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -14,6 +15,7 @@ function loadInitialData() {
   } catch (e) {
     console.warn('No se pudo leer localStorage, usando datos base.', e);
   }
+
   try {
     if (typeof GOLIATH_DATA !== 'undefined' && Array.isArray(GOLIATH_DATA)) {
       return JSON.parse(JSON.stringify(GOLIATH_DATA));
@@ -21,25 +23,29 @@ function loadInitialData() {
   } catch (e) {
     console.warn('No se pudo clonar GOLIATH_DATA.', e);
   }
+
   return [];
 }
 
 function parseTimeToMs(timeStr) {
   if (!timeStr || typeof timeStr !== 'string') return null;
-  const clean = timeStr.trim();
-  const parts = clean.split(':');
+  const parts = timeStr.trim().split(':');
+
   if (parts.length === 2) {
     const mins = parseInt(parts[0], 10);
     const secs = parseFloat(parts[1]);
     if (isNaN(mins) || isNaN(secs)) return null;
     return Math.round((mins * 60 + secs) * 1000);
-  } else if (parts.length === 3) {
+  }
+
+  if (parts.length === 3) {
     const hours = parseInt(parts[0], 10);
     const mins = parseInt(parts[1], 10);
     const secs = parseFloat(parts[2]);
     if (isNaN(hours) || isNaN(mins) || isNaN(secs)) return null;
     return Math.round((hours * 3600 + mins * 60 + secs) * 1000);
   }
+
   return null;
 }
 
@@ -61,6 +67,87 @@ function formatMsToTime(ms, includePlus = false) {
   return `${prefix}${pad2(minutes)}:${pad2(seconds)}.${pad3(millis)}`;
 }
 
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function sanitizeAllowedHtml(str) {
+  if (!str) return '';
+  return escapeHtml(str).replace(/&lt;(\/?strong)&gt;/gi, '<$1>');
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el && value != null) el.textContent = String(value);
+}
+
+/* --- Configuración visual desde GOLIATH_CONFIG --- */
+function applyConfig() {
+  if (typeof GOLIATH_CONFIG === 'undefined' || !GOLIATH_CONFIG) return;
+
+  try {
+    if (GOLIATH_CONFIG.pageTitle) {
+      document.title = GOLIATH_CONFIG.pageTitle;
+    }
+
+    setText('header-badge', GOLIATH_CONFIG.badgeText);
+    setText('header-brand', GOLIATH_CONFIG.brandName);
+    setText('header-challenge', GOLIATH_CONFIG.challengeTitle);
+    setText('social-label', GOLIATH_CONFIG.socialLabel);
+    setText('footer-left', GOLIATH_CONFIG.footerLeft);
+    setText('footer-right', GOLIATH_CONFIG.footerRight);
+
+    const rulesEl = document.getElementById('header-rules');
+    if (rulesEl && Array.isArray(GOLIATH_CONFIG.rulesSummary) && GOLIATH_CONFIG.rulesSummary.length > 0) {
+      rulesEl.innerHTML = GOLIATH_CONFIG.rulesSummary
+        .map((rule, i) => {
+          const sep = i > 0 ? `<span class="text-forza-crimson">•</span>` : '';
+          return `${sep}<span class="text-slate-200 font-semibold">${escapeHtml(rule)}</span>`;
+        })
+        .join('');
+    }
+
+    const searchEl = document.getElementById('search-input');
+    if (searchEl && GOLIATH_CONFIG.searchPlaceholder) {
+      searchEl.placeholder = GOLIATH_CONFIG.searchPlaceholder;
+    }
+
+    if (GOLIATH_CONFIG.guide) {
+      setText('guide-title', GOLIATH_CONFIG.guide.title);
+      setText('guide-note', GOLIATH_CONFIG.guide.note);
+
+      const listEl = document.getElementById('guide-list');
+      if (listEl && Array.isArray(GOLIATH_CONFIG.guide.items)) {
+        listEl.innerHTML = GOLIATH_CONFIG.guide.items
+          .map(item => `<li><strong>${escapeHtml(item.label)}</strong> ${sanitizeAllowedHtml(item.text)}</li>`)
+          .join('');
+      }
+    }
+
+    if (GOLIATH_CONFIG.circuit) {
+      setText('circuit-title', GOLIATH_CONFIG.circuit.title);
+      const descEl = document.getElementById('circuit-description');
+      if (descEl && GOLIATH_CONFIG.circuit.description != null) {
+        descEl.textContent = GOLIATH_CONFIG.circuit.description;
+      }
+
+      const imgEl = document.getElementById('circuit-map-img');
+      if (imgEl) {
+        if (GOLIATH_CONFIG.circuit.imageSrc) imgEl.src = GOLIATH_CONFIG.circuit.imageSrc;
+        if (GOLIATH_CONFIG.circuit.imageAlt) imgEl.alt = GOLIATH_CONFIG.circuit.imageAlt;
+      }
+    }
+  } catch (e) {
+    console.warn('No se pudo aplicar GOLIATH_CONFIG:', e);
+  }
+}
+
+/* --- Clasificación, KPIs y filtros --- */
 function getPilotBadgeStyle(pilot) {
   const p = (pilot || '').toLowerCase();
   if (p.includes('iván') || p.includes('ivan')) return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
@@ -85,11 +172,6 @@ function getSortedEntries() {
       if (b.ms !== null) return 1;
       return Number(a.id) - Number(b.id);
     });
-}
-
-function setText(id, value) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = value;
 }
 
 function updateKPIs(sorted) {
@@ -121,6 +203,67 @@ function updateKPIs(sorted) {
   }
 }
 
+function buildRowHtml(item, leaderMs) {
+  const isCompleted = item.ms !== null;
+
+  let posHtml = `<span class="text-slate-600 font-mono text-xs">—</span>`;
+  let rowHighlight = 'hover:bg-white/[0.03]';
+  if (item.rank === 1) {
+    posHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black text-xs shadow-sm">1º</span>`;
+    rowHighlight = 'bg-amber-500/[0.04] hover:bg-amber-500/[0.07]';
+  } else if (item.rank === 2) {
+    posHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-300/20 border border-slate-300/40 text-slate-200 font-black text-xs">2º</span>`;
+  } else if (item.rank === 3) {
+    posHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 font-black text-xs">3º</span>`;
+  } else if (item.rank !== null) {
+    posHtml = `<span class="text-slate-300 font-mono font-bold text-xs">${item.rank}º</span>`;
+  }
+
+  const timeHtml = isCompleted
+    ? `<span class="tabular-telemetry font-bold text-sm sm:text-base ${item.rank === 1 ? 'text-forza-gold' : 'text-white'}">${escapeHtml(item.time)}</span>`
+    : `<span class="text-xs font-medium text-slate-500 italic">Pendiente</span>`;
+
+  let diffHtml = `<span class="text-slate-600 font-mono text-xs">—</span>`;
+  if (isCompleted && leaderMs !== null) {
+    if (item.rank === 1) {
+      diffHtml = `<span class="px-2 py-0.5 rounded bg-forza-gold/15 text-forza-gold font-mono text-[11px] font-bold">LÍDER</span>`;
+    } else {
+      diffHtml = `<span class="tabular-telemetry text-xs font-semibold text-rose-400">${formatMsToTime(item.ms - leaderMs, true)}</span>`;
+    }
+  }
+
+  let streamHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-[11px] font-semibold">⏳ Pendiente</span>`;
+  if (item.streamResult === 'win') {
+    streamHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold">✅ 1.º Victoria</span>`;
+  } else if (item.streamResult === 'loss') {
+    const posLabel = item.finishPos ? `${item.finishPos}.º` : 'Sin puesto';
+    streamHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[11px] font-bold">❌ ${escapeHtml(posLabel)}</span>`;
+  }
+
+  const videoHtml = item.videoUrl
+    ? `<a href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forza-crimson/20 hover:bg-forza-crimson text-rose-200 hover:text-white border border-forza-crimson/40 text-xs font-bold transition" title="Ver episodio en YouTube">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span>Ver</span>
+      </a>`
+    : `<span class="text-slate-600 text-xs">—</span>`;
+
+  return `
+    <tr class="${rowHighlight} transition-colors">
+      <td class="py-3.5 px-4 text-center whitespace-nowrap">${posHtml}</td>
+      <td class="py-3.5 px-4 whitespace-nowrap">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-bold ${getPilotBadgeStyle(item.pilot)}">
+          ${escapeHtml(item.pilot)}
+        </span>
+      </td>
+      <td class="py-3.5 px-4 font-bold text-slate-100 whitespace-nowrap">${escapeHtml(item.car)}</td>
+      <td class="py-3.5 px-4 text-right whitespace-nowrap">${timeHtml}</td>
+      <td class="py-3.5 px-4 text-right whitespace-nowrap">${diffHtml}</td>
+      <td class="py-3.5 px-4 text-center whitespace-nowrap">${streamHtml}</td>
+      <td class="py-3.5 px-4 text-center whitespace-nowrap">${videoHtml}</td>
+    </tr>
+  `;
+}
+
 function renderTable() {
   const sorted = getSortedEntries();
   updateKPIs(sorted);
@@ -136,18 +279,14 @@ function renderTable() {
       : '';
 
     let rankCounter = 0;
-    const ranked = sorted.map(item => {
-      if (item.ms !== null) {
-        rankCounter += 1;
-        return { ...item, rank: rankCounter };
-      }
-      return { ...item, rank: null };
-    });
+    const ranked = sorted.map(item => ({
+      ...item,
+      rank: item.ms !== null ? ++rankCounter : null
+    }));
 
     const filtered = ranked.filter(item => {
       if (currentStatusFilter === 'completed' && item.ms === null) return false;
       if (currentStatusFilter === 'pending' && item.ms !== null) return false;
-
       if (searchQuery) {
         const haystack = `${item.pilot || ''} ${item.car || ''}`.toLowerCase();
         if (!haystack.includes(searchQuery)) return false;
@@ -156,7 +295,6 @@ function renderTable() {
     });
 
     const emptyState = document.getElementById('empty-state');
-
     if (filtered.length === 0) {
       tbody.innerHTML = '';
       if (emptyState) emptyState.classList.remove('hidden');
@@ -164,80 +302,10 @@ function renderTable() {
     }
 
     if (emptyState) emptyState.classList.add('hidden');
-
-    tbody.innerHTML = filtered.map(item => {
-      const isCompleted = item.ms !== null;
-
-      let posHtml = `<span class="text-slate-600 font-mono text-xs">—</span>`;
-      let rowHighlight = 'hover:bg-white/[0.03]';
-      if (item.rank === 1) {
-        posHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black text-xs shadow-sm">1º</span>`;
-        rowHighlight = 'bg-amber-500/[0.04] hover:bg-amber-500/[0.07]';
-      } else if (item.rank === 2) {
-        posHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-300/20 border border-slate-300/40 text-slate-200 font-black text-xs">2º</span>`;
-      } else if (item.rank === 3) {
-        posHtml = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-orange-600/20 border border-orange-500/40 text-orange-300 font-black text-xs">3º</span>`;
-      } else if (item.rank !== null) {
-        posHtml = `<span class="text-slate-300 font-mono font-bold text-xs">${item.rank}º</span>`;
-      }
-
-      const timeHtml = isCompleted
-        ? `<span class="tabular-telemetry font-bold text-sm sm:text-base ${item.rank === 1 ? 'text-forza-gold' : 'text-white'}">${escapeHtml(item.time)}</span>`
-        : `<span class="text-xs font-medium text-slate-500 italic">Pendiente</span>`;
-
-      let diffHtml = `<span class="text-slate-600 font-mono text-xs">—</span>`;
-      if (isCompleted && leaderMs !== null) {
-        if (item.rank === 1) {
-          diffHtml = `<span class="px-2 py-0.5 rounded bg-forza-gold/15 text-forza-gold font-mono text-[11px] font-bold">LÍDER</span>`;
-        } else {
-          const diffMs = item.ms - leaderMs;
-          diffHtml = `<span class="tabular-telemetry text-xs font-semibold text-rose-400">${formatMsToTime(diffMs, true)}</span>`;
-        }
-      }
-
-      let streamHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-[11px] font-semibold">⏳ Pendiente</span>`;
-      if (item.streamResult === 'win') {
-        streamHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold">✅ 1.º Victoria</span>`;
-      } else if (item.streamResult === 'loss') {
-        const posLabel = item.finishPos ? `${item.finishPos}.º` : 'Sin puesto';
-        streamHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[11px] font-bold">❌ ${escapeHtml(posLabel)}</span>`;
-      }
-
-      const videoHtml = item.videoUrl
-        ? `<a href="${escapeHtml(item.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forza-crimson/20 hover:bg-forza-crimson text-rose-200 hover:text-white border border-forza-crimson/40 text-xs font-bold transition" title="Ver episodio en YouTube">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            <span>Ver</span>
-          </a>`
-        : `<span class="text-slate-600 text-xs">—</span>`;
-
-      return `
-        <tr class="${rowHighlight} transition-colors">
-          <td class="py-3.5 px-4 text-center whitespace-nowrap">${posHtml}</td>
-          <td class="py-3.5 px-4 whitespace-nowrap">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-bold ${getPilotBadgeStyle(item.pilot)}">
-              ${escapeHtml(item.pilot)}
-            </span>
-          </td>
-          <td class="py-3.5 px-4 font-bold text-slate-100 whitespace-nowrap">${escapeHtml(item.car)}</td>
-          <td class="py-3.5 px-4 text-right whitespace-nowrap">${timeHtml}</td>
-          <td class="py-3.5 px-4 text-right whitespace-nowrap">${diffHtml}</td>
-          <td class="py-3.5 px-4 text-center whitespace-nowrap">${streamHtml}</td>
-          <td class="py-3.5 px-4 text-center whitespace-nowrap">${videoHtml}</td>
-        </tr>
-      `;
-    }).join('');
+    tbody.innerHTML = filtered.map(item => buildRowHtml(item, leaderMs)).join('');
   } catch (e) {
     console.error('Error renderizando tabla:', e);
   }
-}
-
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 function setStatusFilter(status) {
@@ -260,15 +328,12 @@ function resetFilters() {
   setStatusFilter('all');
 }
 
+/* --- Editor rápido y exportación --- */
 function toggleFinishPosInput() {
   const streamEl = document.getElementById('admin-stream');
   const wrapper = document.getElementById('admin-pos-wrapper');
   if (!streamEl || !wrapper) return;
-  if (streamEl.value === 'loss') {
-    wrapper.classList.remove('hidden');
-  } else {
-    wrapper.classList.add('hidden');
-  }
+  wrapper.classList.toggle('hidden', streamEl.value !== 'loss');
 }
 
 function openAdminModal() {
@@ -289,6 +354,7 @@ function populateAdminSelect() {
   if (!select) return;
   const currentVal = select.value;
   select.innerHTML = `<option value="__NEW__">+ Añadir nuevo vehículo a la lista...</option>`;
+
   entries.forEach(item => {
     const statusTag = item.time ? `[${item.time}]` : '[Pendiente]';
     const opt = document.createElement('option');
@@ -296,6 +362,7 @@ function populateAdminSelect() {
     opt.textContent = `${item.pilot} — ${item.car} ${statusTag}`;
     select.appendChild(opt);
   });
+
   if ([...select.options].some(o => o.value === currentVal)) {
     select.value = currentVal;
   }
@@ -306,6 +373,7 @@ function loadCarIntoForm() {
   const select = document.getElementById('admin-select-car');
   if (!select) return;
   const val = select.value;
+
   if (val === '__NEW__') {
     document.getElementById('admin-pilot').value = '';
     document.getElementById('admin-car').value = '';
@@ -316,6 +384,7 @@ function loadCarIntoForm() {
     toggleFinishPosInput();
     return;
   }
+
   const item = entries.find(e => String(e.id) === val);
   if (item) {
     document.getElementById('admin-pilot').value = item.pilot || '';
@@ -349,31 +418,15 @@ function saveAdminEntry() {
     return;
   }
 
-  const cleanTime = rawTime ? rawTime : null;
+  const cleanTime = rawTime || null;
 
   if (val === '__NEW__') {
     const maxId = entries.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0);
-    entries.push({
-      id: maxId + 1,
-      pilot,
-      car,
-      time: cleanTime,
-      streamResult,
-      finishPos,
-      videoUrl
-    });
+    entries.push({ id: maxId + 1, pilot, car, time: cleanTime, streamResult, finishPos, videoUrl });
   } else {
     const idx = entries.findIndex(e => String(e.id) === val);
     if (idx !== -1) {
-      entries[idx] = {
-        ...entries[idx],
-        pilot,
-        car,
-        time: cleanTime,
-        streamResult,
-        finishPos,
-        videoUrl
-      };
+      entries[idx] = { ...entries[idx], pilot, car, time: cleanTime, streamResult, finishPos, videoUrl };
     }
   }
 
@@ -412,11 +465,9 @@ function copyJsonToClipboard() {
   box.select();
   box.setSelectionRange(0, 99999);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(box.value).then(() => {
-      showToast('Copiado. Pégalo en data.js en GitHub.', '📋');
-    }).catch(() => {
-      showToast('Selecciona el cuadro y pulsa Ctrl+C.', 'ℹ️');
-    });
+    navigator.clipboard.writeText(box.value)
+      .then(() => showToast('Copiado. Pégalo en data.js en GitHub.', '📋'))
+      .catch(() => showToast('Selecciona el cuadro y pulsa Ctrl+C.', 'ℹ️'));
   } else {
     showToast('Selecciona el cuadro y pulsa Ctrl+C.', 'ℹ️');
   }
@@ -437,6 +488,7 @@ function showToast(message, icon = '✔') {
   }, 3200);
 }
 
+/* --- Inicialización --- */
 function initTableScrollWrapper() {
   try {
     const tbody = document.getElementById('leaderboard-body');
@@ -453,6 +505,7 @@ function initTableScrollWrapper() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  applyConfig();
   initTableScrollWrapper();
 
   try {
