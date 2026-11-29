@@ -12,16 +12,28 @@ const GOLIATH_CONFIG = {
     title: "Guía Rápida del Reto",
     items: [
       {
-        label: "Vuelta limpia:",
-        text: "85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos."
+        label: "Circuito:",
+        text: "85.4 km en 1 vuelta a The Goliath con <strong>máx. 3 rebobinados</strong> permitidos."
       },
       {
-        label: "Clasificación en vivo:",
-        text: "se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>."
+        label: "Condiciones:",
+        text: "<strong>verano, despejado y clima fijo</strong> para medir tiempos en igualdad."
       },
       {
-        label: "Episodios:",
-        text: "pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube."
+        label: "Coches:",
+        text: "<strong>100% tuneados</strong> y listos para competición."
+      },
+      {
+        label: "Clasificación:",
+        text: "orden de menor a mayor tiempo con <strong>diferencia al líder</strong> en vivo."
+      },
+      {
+        label: "Piloto:",
+        text: "<strong>100% de entrega</strong> en cada vuelta."
+      },
+      {
+        label: "Participación:",
+        text: "pide tu coche favorito en cualquiera de mis redes (<strong>no hace falta que sea el más rápido</strong>)."
       }
     ],
     note: "Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto."
