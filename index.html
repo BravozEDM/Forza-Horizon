@@ -49,28 +49,21 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <header class="mb-6 sm:mb-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-white/10">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forza-crimson/15 border border-forza-crimson/30 text-forza-crimson text-xs font-bold tracking-wider uppercase mb-3">
-            <span class="w-2 h-2 rounded-full bg-forza-crimson animate-ping"></span>
-            <span id="header-badge">Clasificación Oficial en Vivo</span>
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white flex flex-wrap items-center gap-2">
-            <span id="header-brand">BLANCO GMR</span>
-            <span class="text-forza-crimson">//</span>
-            <span id="header-challenge" class="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">RETO GOLIATH 85.4 KM</span>
-          </h1>
-          <p id="header-rules" class="mt-2 text-xs sm:text-sm text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
-            <span class="text-slate-200 font-semibold">1 Vuelta</span>
-            <span class="text-forza-crimson">•</span>
-            <span class="text-slate-200 font-semibold">Máx. 3 Rebobinados</span>
-          </p>
+      <div class="pb-6 border-b border-white/10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forza-crimson/15 border border-forza-crimson/30 text-forza-crimson text-xs font-bold tracking-wider uppercase mb-3">
+          <span class="w-2 h-2 rounded-full bg-forza-crimson animate-ping"></span>
+          <span id="header-badge">Clasificación Oficial en Vivo</span>
         </div>
-
-        <div class="flex flex-col sm:items-end gap-2 self-start lg:self-center">
-          <span id="social-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sígueme en mis redes</span>
-          <div id="social-links" class="flex flex-wrap items-center gap-2"></div>
-        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white flex flex-wrap items-center gap-2">
+          <span id="header-brand">BLANCO GMR</span>
+          <span class="text-forza-crimson">//</span>
+          <span id="header-challenge" class="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">RETO GOLIATH 85.4 KM</span>
+        </h1>
+        <p id="header-rules" class="mt-2 text-xs sm:text-sm text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+          <span class="text-slate-200 font-semibold">1 Vuelta</span>
+          <span class="text-forza-crimson">•</span>
+          <span class="text-slate-200 font-semibold">Máx. 3 Rebobinados</span>
+        </p>
       </div>
     </header>
 
@@ -175,6 +168,15 @@
           <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition cursor-pointer">
             Limpiar filtros
           </button>
+        </div>
+      </section>
+
+      <section id="bottom-hub" class="mt-6 bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-xl">
+        <div id="music-spotlight" class="space-y-1"></div>
+
+        <div class="flex flex-col lg:items-end gap-2">
+          <span id="social-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sígueme en mis redes y Discord</span>
+          <div id="social-links" class="flex flex-wrap items-center gap-2"></div>
         </div>
       </section>
 
