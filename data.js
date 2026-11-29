@@ -1,3 +1,40 @@
+const GOLIATH_CONFIG = {
+  pageTitle: "BLANCO GMR // Reto Goliath 85.4 km",
+  badgeText: "Clasificación Oficial en Vivo",
+  brandName: "BLANCO GMR",
+  challengeTitle: "RETO GOLIATH 85.4 KM",
+  rulesSummary: ["1 Vuelta", "Máx. 3 Rebobinados"],
+  socialLabel: "Sígueme en mis redes",
+  searchPlaceholder: "Buscar coche o piloto (ej. Trueno, Jaison, Aston...)",
+  footerLeft: "Blanco GMR • Reto Goliath 85.4 km",
+  footerRight: "Clasificación Oficial",
+  guide: {
+    title: "Guía Rápida del Reto",
+    items: [
+      {
+        label: "Vuelta limpia:",
+        text: "85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos."
+      },
+      {
+        label: "Clasificación en vivo:",
+        text: "se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>."
+      },
+      {
+        label: "Episodios:",
+        text: "pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube."
+      }
+    ],
+    note: "Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto."
+  },
+  circuit: {
+    imageSrc: "./assets/goliath-map.jpg",
+    imageAlt: "Mapa del circuito The Goliath - 85.4 km",
+    title: "Circuito Oficial: The Goliath (85.4 km)",
+    description:
+      "Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia."
+  }
+};
+
 const GOLIATH_DATA = [
   {
     "id": 1,
