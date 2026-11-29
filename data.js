@@ -40,10 +40,10 @@ const GOLIATH_CONFIG = {
   },
   circuit: {
     imageSrc: "./assets/goliath-map.jpg",
-    imageAlt: "Mapa del circuito The Goliath - 85.4 km",
-    title: "Circuito Oficial: The Goliath (85.4 km)",
+    imageAlt: "Mapa del circuito The Goliath en Forza Horizon 6 - 85.4 km",
+    title: "The Goliath • Forza Horizon 6 (85.4 km)",
     description:
-      "Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia."
+      "La prueba de resistencia definitiva sobre asfalto en Japón. Un trazado perimetral de 85.4 km que enlaza rectas de máxima velocidad junto a la costa, exigentes puertos de montaña al norte y el paso técnico por Tokio."
   }
 };
 
