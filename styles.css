@@ -1,3 +1,4 @@
+/* Base y tipografía */
 body {
   background-color: #0b0d13;
   color: #f1f5f9;
@@ -13,7 +14,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Fila superior en 3 columnas: Guía Rápida a la izquierda, Mapa al centro, KPIs a la derecha */
+/* Fila superior: Guía Rápida (izq.), Mapa (centro) y KPIs (der.) */
 .goliath-top-grid {
   display: grid;
   grid-template-columns: minmax(270px, 1.1fr) minmax(270px, 1.2fr) minmax(240px, 0.95fr);
@@ -22,17 +23,21 @@ body {
   width: 100%;
 }
 
-/* Columna izquierda con la Guía Rápida del Reto */
-.goliath-public-info {
+.goliath-public-info,
+.circuit-map-card {
   background: rgba(16, 20, 29, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Columna izquierda: Guía Rápida */
+.goliath-public-info {
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .goliath-public-header {
@@ -73,17 +78,13 @@ body {
   line-height: 1.45;
 }
 
-/* Tarjeta central que integra el mapa completo arriba y la descripción debajo */
+/* Columna central: Mapa + Descripción */
 .circuit-map-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  background: rgba(16, 20, 29, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .circuit-map-card img {
@@ -111,7 +112,7 @@ body {
   line-height: 1.48;
 }
 
-/* Columna derecha con los 3 KPIs apilados */
+/* Columna derecha: KPIs apilados */
 .goliath-kpis-grid {
   display: flex;
   flex-direction: column;
@@ -123,7 +124,7 @@ body {
   flex: 1 1 auto;
 }
 
-/* Scroll interno en la tabla para listas largas */
+/* Tabla con scroll interno y cabecera fija */
 .table-scroll-wrapper {
   max-height: 520px;
   overflow-y: auto;
@@ -132,7 +133,6 @@ body {
   position: relative;
 }
 
-/* Cabecera fija al hacer scroll dentro de la tabla */
 .table-scroll-wrapper thead th {
   position: sticky;
   top: 0;
@@ -141,35 +141,7 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-body.obs-mode .table-scroll-wrapper {
-  max-height: 360px;
-}
-
-body.obs-mode .goliath-top-grid {
-  display: none;
-}
-
-body.obs-mode {
-  background-color: transparent !important;
-  background-image: none !important;
-  padding: 0.75rem !important;
-}
-
-body.obs-mode .hide-in-obs {
-  display: none !important;
-}
-
-body.obs-mode #obs-exit-bar {
-  display: flex !important;
-}
-
-body.obs-mode #leaderboard-container {
-  background-color: rgba(11, 13, 19, 0.88);
-  backdrop-filter: blur(12px);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-}
-
+/* Scrollbar personalizado */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -188,6 +160,7 @@ body.obs-mode #leaderboard-container {
   background: #e11d48;
 }
 
+/* Adaptación responsive */
 @media (max-width: 1050px) {
   .goliath-top-grid {
     grid-template-columns: 1fr 1fr;
