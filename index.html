@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BLANCO GMR // Reto Goliath 85.4 km</title>
+  <title id="page-title">BLANCO GMR // Reto Goliath 85.4 km</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,14 +53,14 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forza-crimson/15 border border-forza-crimson/30 text-forza-crimson text-xs font-bold tracking-wider uppercase mb-3">
             <span class="w-2 h-2 rounded-full bg-forza-crimson animate-ping"></span>
-            Clasificación Oficial en Vivo
+            <span id="header-badge">Clasificación Oficial en Vivo</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white flex flex-wrap items-center gap-2">
-            <span>BLANCO GMR</span>
+            <span id="header-brand">BLANCO GMR</span>
             <span class="text-forza-crimson">//</span>
-            <span class="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">RETO GOLIATH 85.4 KM</span>
+            <span id="header-challenge" class="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">RETO GOLIATH 85.4 KM</span>
           </h1>
-          <p class="mt-2 text-xs sm:text-sm text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+          <p id="header-rules" class="mt-2 text-xs sm:text-sm text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
             <span class="text-slate-200 font-semibold">1 Vuelta</span>
             <span class="text-forza-crimson">•</span>
             <span class="text-slate-200 font-semibold">Máx. 3 Rebobinados</span>
@@ -68,7 +68,7 @@
         </div>
 
         <div class="flex flex-col sm:items-end gap-2 self-start lg:self-center">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sígueme en mis redes</span>
+          <span id="social-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sígueme en mis redes</span>
           <div id="social-links" class="flex flex-wrap items-center gap-2"></div>
         </div>
       </div>
@@ -76,33 +76,22 @@
 
     <main id="view-fh6">
       <section class="goliath-top-grid mb-6">
-        <!-- 1. Columna izquierda: Guía Rápida del Reto -->
         <aside id="goliath-public-info" class="goliath-public-info">
           <div class="goliath-public-header">
-            <div class="goliath-public-title">Guía Rápida del Reto</div>
-            <ul class="goliath-public-list">
-              <li><strong>Vuelta limpia:</strong> 85.4 km en 1 vuelta con un máximo de <strong>3 rebobinados</strong> permitidos.</li>
-              <li><strong>Clasificación en vivo:</strong> se ordena de menor a mayor tiempo y calcula la <strong>diferencia al líder</strong>.</li>
-              <li><strong>Episodios:</strong> pulsa en <strong>Ver</strong> en la columna de vídeo para revisar la carrera completa en YouTube.</li>
-            </ul>
+            <div id="guide-title" class="goliath-public-title">Guía Rápida del Reto</div>
+            <ul id="guide-list" class="goliath-public-list"></ul>
           </div>
-          <p class="goliath-public-note">
-            Usa el buscador o los filtros (Todos, Completados, Pendientes) para localizar rápido cualquier coche o piloto.
-          </p>
+          <p id="guide-note" class="goliath-public-note"></p>
         </aside>
 
-        <!-- 2. Columna central: Mapa completo arriba + Descripción debajo -->
         <section id="goliath-map-card" class="circuit-map-card">
-          <img src="./assets/goliath-map.jpg" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
+          <img id="circuit-map-img" src="./assets/goliath-map.jpg" alt="Mapa del circuito The Goliath - 85.4 km" loading="lazy" />
           <div class="circuit-map-info">
-            <h3>Circuito Oficial: The Goliath (85.4 km)</h3>
-            <p>
-              Vuelta completa al perímetro del mapa. Tramos de máxima velocidad punta combinados con zonas técnicas donde la estabilidad y la gestión de rebobinados (máx. 3) marcan la diferencia.
-            </p>
+            <h3 id="circuit-title">Circuito Oficial: The Goliath (85.4 km)</h3>
+            <p id="circuit-description"></p>
           </div>
         </section>
 
-        <!-- 3. Columna derecha: 3 KPIs apilados -->
         <div class="goliath-kpis-grid">
           <div class="bg-carbon-850/90 border border-white/10 rounded-2xl p-4 sm:p-5 relative overflow-hidden group hover:border-forza-gold/40 transition">
             <div class="absolute top-0 right-0 w-24 h-24 bg-forza-gold/10 rounded-full blur-2xl -mr-8 -mt-8"></div>
@@ -190,12 +179,8 @@
       </section>
 
       <footer class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-        <div>
-          Blanco GMR • Reto Goliath 85.4 km
-        </div>
-        <div>
-          Clasificación Oficial
-        </div>
+        <div id="footer-left">Blanco GMR • Reto Goliath 85.4 km</div>
+        <div id="footer-right">Clasificación Oficial</div>
       </footer>
     </main>
 
@@ -289,4 +274,14 @@
               <span>📋 Copiar código</span>
             </button>
           </div>
-          <textarea id="json-
+          <textarea id="json-export-box" readonly rows="6" class="w-full bg-carbon-950 border border-white/10 rounded-xl p-3 text-xs font-mono text-emerald-400 outline-none resize-y"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="social.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
