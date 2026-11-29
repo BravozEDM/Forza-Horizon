@@ -44,13 +44,6 @@ const GOLIATH_CONFIG = {
     title: "The Goliath • Forza Horizon 6 (85.4 km)",
     description:
       "La prueba de resistencia definitiva sobre asfalto en Japón. Un trazado perimetral de 85.4 km que enlaza rectas de máxima velocidad junto a la costa, exigentes puertos de montaña al norte y el paso técnico por Tokio."
-  },
-  music: {
-    badge: "Música Original • Blanco GMR",
-    title: "back to the light",
-    description: "Escucha mi track y pásate por Discord o mis redes para proponer coches y seguir las carreras.",
-    ctaLabel: "Escuchar tema",
-    ctaUrl: "https://www.youtube.com/@BlancoGMR"
   }
 };
 
