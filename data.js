@@ -55,7 +55,7 @@ const GOLIATH_DATA = [
     "time": "20:50.528",
     "streamResult": "win",
     "finishPos": 1,
-    "videoUrl": ""
+    "videoUrl": "https://www.youtube.com/watch?v=8X0I9S2gQ9I&t=1164s"
   },
   {
     "id": 2,
