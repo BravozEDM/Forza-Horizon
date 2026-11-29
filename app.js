@@ -142,23 +142,6 @@ function applyConfig() {
         if (GOLIATH_CONFIG.circuit.imageAlt) imgEl.alt = GOLIATH_CONFIG.circuit.imageAlt;
       }
     }
-
-    const musicEl = document.getElementById('music-spotlight');
-    if (musicEl && GOLIATH_CONFIG.music) {
-      const m = GOLIATH_CONFIG.music;
-      const btnHtml = m.ctaUrl
-        ? `<a href="${escapeHtml(m.ctaUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-forza-crimson/20 hover:bg-forza-crimson text-rose-200 hover:text-white border border-forza-crimson/40 text-xs font-bold transition">🎵 ${escapeHtml(m.ctaLabel || 'Escuchar')}</a>`
-        : '';
-
-      musicEl.innerHTML = `
-        <div class="text-[11px] font-bold uppercase tracking-wider text-forza-cyan">${escapeHtml(m.badge || 'Música')}</div>
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-base font-extrabold text-white">${escapeHtml(m.title || '')}</span>
-          ${btnHtml}
-        </div>
-        <p class="text-xs text-slate-400 max-w-xl">${escapeHtml(m.description || '')}</p>
-      `;
-    }
   } catch (e) {
     console.warn('No se pudo aplicar GOLIATH_CONFIG:', e);
   }
