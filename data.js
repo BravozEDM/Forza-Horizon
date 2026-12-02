@@ -61,10 +61,10 @@ const GOLIATH_DATA = [
     "id": 2,
     "pilot": "Santi",
     "car": "Toyota Trueno GT Apex",
-    "time": "26:32.664",
-    "streamResult": "loss",
-    "finishPos": 2,
-    "videoUrl": "https://www.youtube.com/watch?v=a321vYAAFX4"
+    "time": "26:06.139",
+    "streamResult": "win",
+    "finishPos": 1,
+    "videoUrl": ""
   },
   {
     "id": 3,
