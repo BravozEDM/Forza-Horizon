@@ -80,8 +80,8 @@ const GOLIATH_DATA = [
     "pilot": "Blanco",
     "car": "Dodge Charger '72",
     "time": "25:58.059",
-    "streamResult": "pending",
-    "finishPos": null,
+    "streamResult": "win",
+    "finishPos": 1,
     "videoUrl": ""
   },
   {
