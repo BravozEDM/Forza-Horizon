@@ -60,7 +60,7 @@ const GOLIATH_DATA = [
   {
     "id": 2,
     "pilot": "Santi",
-    "car": "Toyota Trueno GT Apex",
+    "car": "Toyota Sprinter Trueno GT Apex",
     "time": "25:58.054",
     "streamResult": "win",
     "finishPos": 1,
@@ -87,7 +87,7 @@ const GOLIATH_DATA = [
   {
     "id": 5,
     "pilot": "Blanco",
-    "car": "Chevrolet Camaro ZL1",
+    "car": "Chevrolet Camaro ZL1 2017",
     "time": null,
     "streamResult": "pending",
     "finishPos": null,
