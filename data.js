@@ -51,7 +51,7 @@ const GOLIATH_DATA = [
   {
     "id": 1,
     "pilot": "Iván",
-    "car": "Aston Martin Valkyrie AMR PRO 2022",
+    "car": "Aston Martin Valkyrie AMR PRO (2022)",
     "time": "20:50.528",
     "streamResult": "win",
     "finishPos": 1,
@@ -60,7 +60,7 @@ const GOLIATH_DATA = [
   {
     "id": 2,
     "pilot": "Santi",
-    "car": "Toyota Sprinter Trueno GT Apex",
+    "car": "Toyota Sprinter Trueno GT Apex (1985)",
     "time": "25:58.054",
     "streamResult": "win",
     "finishPos": 1,
@@ -69,7 +69,7 @@ const GOLIATH_DATA = [
   {
     "id": 3,
     "pilot": "Santi",
-    "car": "Peel P50",
+    "car": "Peel P50 (1962)",
     "time": "29:15.818",
     "streamResult": "win",
     "finishPos": 1,
@@ -78,7 +78,7 @@ const GOLIATH_DATA = [
   {
     "id": 4,
     "pilot": "Blanco",
-    "car": "Dodge Charger R/T '69",
+    "car": "Dodge Charger R/T (1969)",
     "time": "25:56.350",
     "streamResult": "win",
     "finishPos": 1,
@@ -87,7 +87,7 @@ const GOLIATH_DATA = [
   {
     "id": 5,
     "pilot": "Blanco",
-    "car": "Chevrolet Camaro ZL1 2017",
+    "car": "Chevrolet Camaro ZL1 (2017)",
     "time": null,
     "streamResult": "pending",
     "finishPos": null,
