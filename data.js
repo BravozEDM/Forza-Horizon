@@ -51,7 +51,7 @@ const GOLIATH_DATA = [
   {
     "id": 1,
     "pilot": "Iván",
-    "car": "Aston Martin Valkyrie AMR PRO",
+    "car": "Aston Martin Valkyrie AMR PRO 2022",
     "time": "20:50.528",
     "streamResult": "win",
     "finishPos": 1,
